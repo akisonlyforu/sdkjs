@@ -21448,15 +21448,19 @@ $(function () {
 		// Case #1: Number(4). Max double-precision values. 4 of 254 args used.
 		oParser = new parserFormula('KURT(1E+307,1E+307,1E+307,1E+307)', 'A2', ws);
 		assert.ok(oParser.parse(), 'Test: KURT(1E+307,1E+307,1E+307,1E+307) is parsed.');
-		assert.strictEqual(oParser.calculate().getValue(), '#NUM!', 'Test: Bounded case: Number(4). Max double-precision values. 4 of 254 args used.');//#DIV/0!
+		assert.strictEqual(oParser.calculate().getValue(), '#DIV/0!', 'Test: Bounded case: Number(4). Max double-precision values. 4 of 254 args used.');
 		// Case #2: Number(4). Min double-precision values. 4 of 254 args used.
 		oParser = new parserFormula('KURT(-1E+307,-1E+307,-1E+307,-1E+307)', 'A2', ws);
 		assert.ok(oParser.parse(), 'Test: KURT(-1E+307,-1E+307,-1E+307,-1E+307) is parsed.');
-		assert.strictEqual(oParser.calculate().getValue(), '#NUM!', 'Test: Bounded case: Number(4). Min double-precision values. 4 of 254 args used.');//#DIV/0!
+		assert.strictEqual(oParser.calculate().getValue(), '#DIV/0!', 'Test: Bounded case: Number(4). Min double-precision values. 4 of 254 args used.');
 		// Case #3: Number(3). Smallest positive numbers. 3 of 254 args used.
 		oParser = new parserFormula('KURT(2.22507E-308,2.22507E-308,2.22507E-308)', 'A2', ws);
 		assert.ok(oParser.parse(), 'Test: KURT(2.22507E-308,2.22507E-308,2.22507E-308) is parsed.');
 		assert.strictEqual(oParser.calculate().getValue(), '#NUM!', 'Test: Bounded case: Number(3). Smallest positive numbers. 3 of 254 args used.');//#DIV/0!
+
+		oParser = new parserFormula('KURT(1,1,1,1)', 'A2', ws);
+		assert.ok(oParser.parse(), 'Test: KURT(1,1,1,1) is parsed.');
+		assert.strictEqual(oParser.calculate().getValue(), '#DIV/0!', 'Test: Four values with zero standard deviation.');
 
 		// Need to fix:
 		// Different result with MS
@@ -21468,7 +21472,7 @@ $(function () {
 		// Case #3: Boolean(3)
 		// Case #4: Empty. #NUM!
 		// Case #5: Number(3). #DIV/0!
-		// All bounded cases
+		// Bounded case #3
 
 
 

@@ -7635,6 +7635,9 @@ function (window, undefined) {
 			}
 
 			let standDev = Math.sqrt(sumSQRDeltaX / (xLength - 1));
+			if (xLength >= 4 && standDev === 0) {
+				return new cError(cErrorType.division_by_zero);
+			}
 
 			for (i = 0; i < x.length; i++) {
 
